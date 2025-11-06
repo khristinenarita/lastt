@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - RefurbE Mart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/WEB-STICK-LOGO.png" width="75px" alt="RefurbE Mart Logo">
+                </a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html">
+                <img src="images/cart-logo.png" width="30px" height="30px" alt="Cart Logo">
+            </a>
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()" alt="Menu Icon">
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('cart', event)">Cart</div>
+            <div class="tab" onclick="switchTab('sell', event)">Sell</div>
+            <div class="tab" onclick="switchTab('orders', event)">Orders</div>
+        </div>
+        
+        <div id="cart-tab" class="tab-content active">
+            <div class="small-container cart-page">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body">
+                        </tbody>
+                </table>
+                <div class="total-price">
+                    <table>
+                        <tr>
+                            <td>Subtotal</td>
+                            <td id="cart-subtotal">₱0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Shipping</td>
+                            <td id="cart-shipping">₱0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total</td>
+                            <td id="cart-total">₱0.00</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="order-btn">
+                    <button type="submit" class="btn" onclick="openModal()">Order</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="sell-tab" class="tab-content">
+            <div class="sell-form">
+                <h2>Sell Your Refurbished Electronics</h2>
+                <p>Fill out the form below to list your refurbished electronic item for sale.</p>
+                
+                <form id="sellItemForm">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" name="productName" required placeholder="e.g., iPhone 12 Pro Max">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" name="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="smartphone">Smartphone</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="tablet">Tablet</option>
+                            <option value="camera">Camera</option>
+                            <option value="accessory">Accessory</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCondition">Condition</label>
+                        <select id="productCondition" name="productCondition" required>
+                            <option value="">Select Condition</option>
+                            <option value="excellent">Excellent - Like New</option>
+                            <option value="good">Good - Minor Signs of Use</option>
+                            <option value="fair">Fair - Visible Signs of Use</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" name="productDescription" required placeholder="Describe your product in detail..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPrice">Price (₱)</label>
+                        <input type="number" id="productPrice" name="productPrice" min="1" step="0.01" required placeholder="e.g., 5000.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Photos (Max 4 images)</label>
+                        <div class="upload-area" onclick="document.getElementById('productImages').click()">
+                            <i class="fa fa-cloud-upload"></i>
+                            <p>Click to upload product images</p>
+                            <input type="file" id="productImages" name="productImages" accept="image/*" multiple style="display: none;" onchange="handleImageUpload()">
+                        </div>
+                        <div id="image-preview"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn">List Item for Sale</button>
+                </form>
+            </div>
+        </div>
+        
+        <div id="orders-tab" class="tab-content">
+            <div class="orders-container">
+                <h2>Your Orders</h2>
+                <p>Track your purchase history and order status.</p>
+                
+                <div class="order-filters">
+                    <button class="btn filter-btn active" onclick="filterOrders('all', event)">All Orders</button>
+                    <button class="btn filter-btn" onclick="filterOrders('processing', event)">Processing</button>
+                    <button class="btn filter-btn" onclick="filterOrders('shipped', event)">Shipped</button>
+                    <button class="btn filter-btn" onclick="filterOrders('delivered', event)">Delivered</button>
+                </div>
+                
+                <div id="orders-list">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Choose Payment Method</h2>
+
+            <div class="payment-options">
+                <h3>Cash on Delivery</h3>
+                <button class="btn cod" onclick="payCOD()">Pay on Delivery</button>
+
+                <h3>Online Payment</h3>
+                <div class="online-payments">
+                    <button class="logo-btn" onclick="payOnline('GCash')">
+                        <img src="images/logo-gcash.png" alt="Gcash Logo">
+                    </button>
+                    <button class="logo-btn" onclick="payOnline('Visa/Mastercard')">
+                        <img src="images/logo-mastercard.png" alt="Mastercard Logo">
+                    </button>
+                    <button class="logo-btn" onclick="payOnline('PayPal')">
+                        <img src="images/logo-paypal.png" alt="Paypal Logo">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="brands">
+        </div>
+
+    <div class="footer">
+        <p class="copyright">Copyright 2025 - RefurbE Mart</p>
+    </div>
+
+    <script>
+        // Toggle menu function (Your existing code)
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle(){
+            if(MenuItems.style.maxHeight == "0px") {
+                MenuItems.style.maxHeight = "200px";
+            } else {
+                MenuItems.style.maxHeight = "0px";
+            }
+        }
+
+        // --- UPDATED: Tab switching now renders orders ---
+        function switchTab(tabName, event) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            if (tabName === 'orders') {
+                renderOrderItems();
+            }
+        }
+
+        // Handle image upload preview for Sell tab
+        function handleImageUpload() {
+            const fileInput = document.getElementById('productImages');
+            const previewContainer = document.getElementById('image-preview');
+            previewContainer.innerHTML = '';
+            
+            if (fileInput.files.length > 4) {
+                alert('Maximum 4 images allowed');
+                fileInput.value = '';
+                return;
+            }
+            
+            Array.from(fileInput.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ===============================================
+        // === THIS IS THE FIX YOU ASKED FOR ===
+        // ===============================================
+        sellItemForm = document.getElementById('sellItemForm');
+        if (sellItemForm) {
+            sellItemForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Stop the page from reloading
+                
+                // Your existing logic:
+                alert('Your item has been listed for sale successfully!');
+                this.reset();
+                document.getElementById('image-preview').innerHTML = '';
+
+                // --- THIS IS THE NEW, FUNCTIONAL LINE ---
+                // This will redirect the user to the products page
+                window.location.href = 'products.html'; 
+                // ----------------------------------------
+            });
+        }
+        // ===============================================
+        // === END OF FIX ===
+        // ===============================================
+
+
+        // Filter orders by status for Orders tab
+        function filterOrders(status, event) {
+            renderOrderItems(status); // Re-render orders with the filter
+            
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Modal functions
+       modal = document.getElementById("orderModal");
+
+        function openModal() {
+            const cart = JSON.parse(localStorage.getItem('refurbECart')) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items before ordering.");
+                return;
+            }
+            modal.classList.add("show");
+        }
+
+        function closeModal() {
+            modal.classList.add("closing");
+            setTimeout(() => {
+                modal.classList.remove("show", "closing");
+            }, 300);
+        }
+
+        // Helper function to create the order
+        function processOrder(paymentMethod) {
+            const cart = JSON.parse(localStorage.getItem('refurbECart')) || [];
+            if (cart.length === 0) return; 
+
+            let orders = JSON.parse(localStorage.getItem('refurbEOrders')) || [];
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = total > 0 ? 50.00 : 0.00;
+            const newOrder = {
+                id: 'RM' + Math.floor(Math.random() * 900000) + 100000,
+                date: new Date().toLocaleDateString(),
+                items: cart,
+                total: total + shipping,
+                status: 'Processing',
+                paymentMethod: paymentMethod
+            };
+
+            orders.unshift(newOrder); 
+            localStorage.setItem('refurbEOrders', JSON.stringify(orders));
+            localStorage.removeItem('refurbECart');
+
+            if (typeof renderCartItems === 'function') {
+                renderCartItems(); 
+            } else {
+                document.getElementById('cart-items-body').innerHTML = '<tr><td colspan="3" style="text-align:center; padding: 20px;">Your cart is empty.</td></tr>';
+                document.getElementById('cart-subtotal').textContent = '₱0.00';
+                document.getElementById('cart-shipping').textContent = '₱0.00';
+                document.getElementById('cart-total').textContent = '₱0.00';
+            }
+
+            document.querySelector('.tab[onclick*="orders"]').click();
+        }
+        
+        // Payment functions
+        function payCOD() {
+            alert("✅ Order Placed! You selected Cash on Delivery.");
+            closeModal();
+            processOrder('Cash on Delivery');
+        }
+
+        function payOnline(method) {
+            alert("✅ Order Placed! You selected " + method + ".");
+            closeModal();
+            processOrder(method);
+        }
+
+        // Function to render all orders
+        function renderOrderItems(filter = 'all') {
+            const orders = JSON.parse(localStorage.getItem('refurbEOrders')) || [];
+            const ordersList = document.getElementById('orders-list');
+
+            if (!ordersList) return; 
+            ordersList.innerHTML = ''; 
+
+            const filteredOrders = orders.filter(order => {
+                if (filter === 'all') return true;
+                return order.status.toLowerCase() === filter;
+            });
+
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `<p style="text-align: center; padding: 20px; color: var(--text-color-medium);">You have no ${filter} orders.</p>`;
+                return;
+            }
+
+            filteredOrders.forEach(order => {
+                let itemsHtml = '';
+                order.items.forEach(item => {
+                    itemsHtml += `<li style="font-size: 14px; color: var(--text-color-medium); margin-left: 20px;">${item.quantity}x ${item.name}</li>`;
+                });
+
+                const orderCard = `
+                    <div class="order-item">
+                        <div class="order-details">
+                            <img src="${order.items[0].image}" alt="${order.items[0].name}" class="order-image">
+                            <div class="order-info">
+                                <h3>Order #${order.id}</h3>
+                                <p>Date: ${order.date} | Total: ₱${order.total.toFixed(2)}</p>
+                                <p>Paid via: ${order.paymentMethod}</p>
+                                <ul style="list-style: none; margin-top: 10px; padding-left: 0;">
+                                    ${itemsHtml}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="order-status status-${order.status.toLowerCase()}">${order.status}</div>
+                    </div>
+                `;
+                ordersList.innerHTML += orderCard;
+            });
+        }
+        
+        // Close modal if user clicks outside of it
+        window.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initial render of orders on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if(document.getElementById('orders-list')) {
+                renderOrderItems();
+            }
+        });
+        
+    </script>
+<script>
+        // Toggle menu function (Your existing code)
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle(){
+            if(MenuItems.style.maxHeight == "0px") {
+                MenuItems.style.maxHeight = "200px";
+            } else {
+                MenuItems.style.maxHeight = "0px";
+            }
+        }
+
+        // --- UPDATED: Tab switching now renders orders ---
+        function switchTab(tabName, event) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            if (tabName === 'orders') {
+                renderOrderItems();
+            }
+        }
+
+        // Handle image upload preview for Sell tab
+        function handleImageUpload() {
+            const fileInput = document.getElementById('productImages');
+            const previewContainer = document.getElementById('image-preview');
+            previewContainer.innerHTML = '';
+            
+            if (fileInput.files.length > 4) {
+                alert('Maximum 4 images allowed');
+                fileInput.value = '';
+                return;
+            }
+            
+            Array.from(fileInput.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Form submission for selling items (with redirect)
+        sellItemForm = document.getElementById('sellItemForm');
+        if (sellItemForm) {
+            sellItemForm.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+                const productName = document.getElementById('productName').value;
+                const productPrice = parseFloat(document.getElementById('productPrice').value);
+                const productCondition = document.getElementById('productCondition').value;
+                const productImage = 'images/product-placeholder.jpg'; 
+                const productId = 'user-product-' + Date.now(); 
+
+                const newProduct = {
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    condition: productCondition,
+                    image: productImage
+                };
+
+                let products = JSON.parse(localStorage.getItem('refurbEProducts')) || [];
+                products.push(newProduct);
+                localStorage.setItem('refurbEProducts', JSON.stringify(products));
+
+                alert('Your item has been listed for sale successfully!');
+                this.reset();
+                document.getElementById('image-preview').innerHTML = '';
+                
+                window.location.href = 'products.html';
+            });
+        }
+
+        // Filter orders by status for Orders tab
+        function filterOrders(status, event) {
+            renderOrderItems(status); // Re-render orders with the filter
+            
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Modal functions
+        const modal = document.getElementById("orderModal");
+
+        function openModal() {
+            const cart = JSON.parse(localStorage.getItem('refurbECart')) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items before ordering.");
+                return;
+            }
+            modal.classList.add("show");
+        }
+
+        function closeModal() {
+            modal.classList.add("closing");
+            setTimeout(() => {
+                modal.classList.remove("show", "closing");
+            }, 300);
+        }
+
+        // Helper function to create the order
+        function processOrder(paymentMethod) {
+            const cart = JSON.parse(localStorage.getItem('refurbECart')) || [];
+            if (cart.length === 0) return; 
+
+            let orders = JSON.parse(localStorage.getItem('refurbEOrders')) || [];
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = total > 0 ? 50.00 : 0.00;
+            const newOrder = {
+                id: 'RM' + Math.floor(Math.random() * 900000) + 100000,
+                date: new Date().toLocaleDateString(),
+                items: cart,
+                total: total + shipping,
+                status: 'Processing',
+                paymentMethod: paymentMethod
+            };
+
+            orders.unshift(newOrder); 
+            localStorage.setItem('refurbEOrders', JSON.stringify(orders));
+            localStorage.removeItem('refurbECart');
+
+            if (typeof renderCartItems === 'function') {
+                renderCartItems(); 
+            } else {
+                document.getElementById('cart-items-body').innerHTML = '<tr><td colspan="3" style="text-align:center; padding: 20px;">Your cart is empty.</td></tr>';
+                document.getElementById('cart-subtotal').textContent = '₱0.00';
+                document.getElementById('cart-shipping').textContent = '₱0.00';
+                document.getElementById('cart-total').textContent = '₱0.00';
+            }
+
+            document.querySelector('.tab[onclick*="orders"]').click();
+        }
+        
+        // Payment functions
+        function payCOD() {
+            alert("✅ Order Placed! You selected Cash on Delivery.");
+            closeModal();
+            processOrder('Cash on Delivery');
+        }
+
+        function payOnline(method) {
+            alert("✅ Order Placed! You selected " + method + ".");
+            closeModal();
+            processOrder(method);
+        }
+
+        // ==========================================================
+        // === NEW: FUNCTION TO DELETE AN ORDER ===
+        // ==========================================================
+        function deleteOrder(orderId) {
+            // 1. Ask for confirmation
+            if (!confirm("Are you sure you want to delete this order? This action cannot be undone.")) {
+                return; // Stop if they click "Cancel"
+            }
+
+            // 2. Get all orders
+            let orders = JSON.parse(localStorage.getItem('refurbEOrders')) || [];
+
+            // 3. Filter out the order to be deleted
+            orders = orders.filter(order => order.id !== orderId);
+
+            // 4. Save the new, smaller array back to localStorage
+            localStorage.setItem('refurbEOrders', JSON.stringify(orders));
+
+            // 5. Re-render the orders list to show the change
+            renderOrderItems();
+        }
+
+
+        // --- UPDATED: Function to render all orders (now includes delete button) ---
+        function renderOrderItems(filter = 'all') {
+            const orders = JSON.parse(localStorage.getItem('refurbEOrders')) || [];
+            const ordersList = document.getElementById('orders-list');
+
+            if (!ordersList) return; 
+            ordersList.innerHTML = ''; 
+
+            const filteredOrders = orders.filter(order => {
+                if (filter === 'all') return true;
+                return order.status.toLowerCase() === filter;
+            });
+
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `<p style="text-align: center; padding: 20px; color: var(--text-color-medium);">You have no ${filter} orders.</p>`;
+                return;
+            }
+
+            filteredOrders.forEach(order => {
+                let itemsHtml = '';
+                order.items.forEach(item => {
+                    itemsHtml += `<li style="font-size: 14px; color: var(--text-color-medium); margin-left: 20px;">${item.quantity}x ${item.name}</li>`;
+                });
+
+                // --- UPDATED: Added the delete button <a> tag at the bottom ---
+                const orderCard = `
+                    <div class="order-item">
+                        <div class="order-details">
+                            <img src="${order.items[0].image}" alt="${order.items[0].name}" class="order-image">
+                            <div class="order-info">
+                                <h3>Order #${order.id}</h3>
+                                <p>Date: ${order.date} | Total: ₱${order.total.toFixed(2)}</p>
+                                <p>Paid via: ${order.paymentMethod}</p>
+                                <ul style="list-style: none; margin-top: 10px; padding-left: 0;">
+                                    ${itemsHtml}
+                                </ul>
+                                <a href="#" class="delete-order-btn" data-id="${order.id}" style="color: #e5442a; font-size: 14px; margin-top: 10px; display: inline-block; font-weight: 500;">
+                                    <i class="fa fa-trash"></i> Delete Order
+                                </a>
+                            </div>
+                        </div>
+                        <div class="order-status status-${order.status.toLowerCase()}">${order.status}</div>
+                    </div>
+                `;
+                ordersList.innerHTML += orderCard;
+            });
+        }
+        
+        // Close modal if user clicks outside of it
+        window.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // --- UPDATED: Initial page load script ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const ordersList = document.getElementById('orders-list');
+            if (ordersList) {
+                // 1. Initial render of orders
+                renderOrderItems();
+
+                // 2. --- NEW: Add one event listener to the whole list ---
+                // This will listen for clicks on any delete button inside it
+                ordersList.addEventListener('click', (e) => {
+                    // Check if the clicked item (or its parent) is a delete button
+                    const deleteButton = e.target.closest('.delete-order-btn'); 
+                    if (deleteButton) {
+                        e.preventDefault(); // Stop the <a> tag from jumping to top
+                        const orderId = deleteButton.dataset.id;
+                        deleteOrder(orderId);
+                    }
+                });
+            }
+        });
+        
+    </script>
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle(){
+            if(MenuItems.style.maxHeight == "0px") {
+                MenuItems.style.maxHeight = "200px";
+            } else {
+                MenuItems.style.maxHeight = "0px";
+            }
+        }
+    </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Get the new products from local storage
+            const newProducts = JSON.parse(localStorage.getItem('refurbEProducts')) || [];
+            
+            if (newProducts.length === 0) {
+                return; // No new products, do nothing
+            }
+
+            // 2. Find the grid to add them to
+            const productGrid = document.querySelector('.product-grid');
+
+            // 3. Loop and create HTML for each new product
+            newProducts.forEach(product => {
+                // This HTML must match your existing .product-card structure
+                const productCardHTML = `
+                    <div class="product-card">
+                        <a href="#"><img src="${product.image}" alt="${product.name}"></a>
+                        <div class="info">
+                            <h4><a href="#">${product.name}</a></h4>
+                            <p>${product.condition} Condition</p> 
+                            <div class="rating">
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                            </div>
+                            <div class="price">₱${product.price.toFixed(2)}</div>
+                            <button class="btn btn-add-to-cart" 
+                                    data-id="${product.id}" 
+                                    data-name="${product.name}" 
+                                    data-price="${product.price}" 
+                                    data-image="${product.image}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                
+                // 4. Add the new card HTML to the end of the grid
+                productGrid.insertAdjacentHTML('beforeend', productCardHTML);
+            });
+        });
+    </script>
+    <script src="cart.js"></script>
+
+</body>

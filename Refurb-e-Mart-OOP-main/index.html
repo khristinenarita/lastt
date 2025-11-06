@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RefurbE Mart - Quality Refurbished Electronics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    
+    <div class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/WEB-STICK-LOGO.png" width="75px" alt="RefurbE Mart Logo">
+                    </a>
+                </div>
+                <nav>
+                    <ul id="MenuItems">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    </ul>
+                </nav>
+                <a href="cart.html">
+                    <img src="images/cart-logo.png" width="30px" height="30px" alt="Cart Logo">
+                </a>
+                <img src="images/menu.png" class="menu-icon" onclick="menutoggle()" alt="Menu Icon">
+            </div>
+
+            <div class="row hero-content">
+                <div class="col-2">
+                    <h1>Give Your Tech a<br>Second Life!</h1>
+                    <p>Shop certified refurbished electronics at unbeatable prices.
+                       <br>Quality guaranteed, warranty included.</p>
+                    <a href="products.html" class="btn">Explore Now &#8594;</a>
+                </div>
+                <div class="col-2">
+                    <img src="images/feature-home2.jpg" alt="Refurbished Electronics">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="title">Featured Products</h2>
+        
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <a href="product-details.html">
+                    <img src="images/product-1.jpg" alt="Xiaomi Redmi Note 13">
+                </a>
+                <div class="info">
+                    <h4><a href="product-details.html">Xiaomi Redmi Note 13</a></h4>
+                    <p>Good Condition</p>
+                    <div class="rating">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star-o" aria-hidden="true"></i>
+                    </div>
+                    <div class="price">₱2000.00</div>
+                    <button class="btn btn-add-to-cart" 
+                            data-id="p1" 
+                            data-name="Xiaomi Redmi Note 13" 
+                            data-price="2000.00" 
+                            data-image="images/product-1.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <a href="product-details.html">
+                    <img src="images/product-4.jpg" alt="Nokia N95">
+                </a>
+                <div class="info">
+                    <h4><a href="product-details.html">Nokia N95 Dual Sliding</a></h4>
+                    <p>Excellent Condition</p>
+                    <div class="rating">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                    </div>
+                    <div class="price">₱2800.00</div>
+                    <button class="btn btn-add-to-cart" 
+                            data-id="p4" 
+                            data-name="Nokia N95 Dual Sliding" 
+                            data-price="2800.00" 
+                            data-image="images/product-4.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <a href="product-details.html">
+                    <img src="images/gallery-1.jpg" alt="Refurbished Ball Mouse">
+                </a>
+                <div class="info">
+                    <h4><a href="product-details.html">Refurbished Ball Mouse</a></h4>
+                    <p>Fair Condition</p>
+                    <div class="rating">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star-o" aria-hidden="true"></i>
+                        <i class="fa fa-star-o" aria-hidden="true"></i>
+                    </div>
+                    <div class="price">₱500.00</div>
+                    <button class="btn btn-add-to-cart" 
+                            data-id="p-mouse" 
+                            data-name="Refurbished Ball Mouse" 
+                            data-price="500.00" 
+                            data-image="images/gallery-1.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="footer">
+        <p class="copyright">Copyright 2025 - RefurbE Mart</p>
+    </div>
+
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle(){
+            if(MenuItems.style.maxHeight == "0px") {
+                MenuItems.style.maxHeight = "200px";
+            } else {
+                MenuItems.style.maxHeight = "0px";
+            }
+        }
+    </script>
+    
+    <script src="cart.js"></script>
+</body>
+</html>
